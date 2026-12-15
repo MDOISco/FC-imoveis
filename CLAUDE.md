@@ -7,11 +7,12 @@ passo curto. Decisões técnicas: explicar em 1 frase e seguir.
 
 ## O que é
 
-- **SITE FECHADO COM SENHA por enquanto** (pedido da dona, out/2026): todo
-  o site público pede a mesma senha do painel (`lib/site-fechado.ts` +
-  `middleware.ts`; robots.txt bloqueia o Google). Livres: /entrar, feeds,
-  fotos (/api/arquivos) e links exclusivos. Reabrir = `FECHADO_NO_CODIGO =
-  false` (ou `SITE_ABERTO=1` no /etc/fc-imoveis.env + restart).
+- **SITE PÚBLICO ABERTO desde dez/2026** (pedido da dona; de out a dez/2026
+  ficou fechado com a senha do painel). O painel da equipe continua sempre
+  com senha (lista EQUIPE em `middleware.ts`). Fechar de novo =
+  `FECHADO_NO_CODIGO = true` em `lib/site-fechado.ts` (aí o site todo pede
+  a senha e o robots.txt bloqueia o Google; livres só /entrar, feeds, fotos
+  e links exclusivos).
 
 - **Painel dos corretores** (`/painel`, protegido por senha única da equipe;
   a raiz `/` é o SITE público): cadastro
