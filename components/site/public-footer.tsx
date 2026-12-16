@@ -87,6 +87,17 @@ export function PublicFooter({
           Por segurança, a localização exata dos imóveis é informada apenas pela
           nossa equipe.
         </p>
+        <p className="pt-2 text-sm text-brand-300/70">
+          Site desenvolvido por{" "}
+          <a
+            href="https://mdoisco.com"
+            target="_blank"
+            rel="noopener"
+            className="hover:text-brand-100 hover:underline"
+          >
+            MDOIS.co
+          </a>
+        </p>
       </div>
     </footer>
   );
