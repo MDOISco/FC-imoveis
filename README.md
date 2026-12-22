@@ -19,7 +19,7 @@ grandes, um passo de cada vez, mensagens claras em português.
 
 ## Como rodar
 
-Requisitos: **Node.js 18.17 ou mais novo** (recomendado Node 20+).
+Requisitos: **Node.js 22 ou mais novo** (recomendado o 24, o mesmo da produção).
 
 ```bash
 npm install
