@@ -55,7 +55,6 @@ function Rodape({ settings }: { settings: Settings }) {
       <DadosLegais
         tradeName={settings.tradeName}
         cnpj={settings.cnpj}
-        responsibleBroker={settings.responsibleBroker}
         creci={settings.creci}
       />
     </footer>
