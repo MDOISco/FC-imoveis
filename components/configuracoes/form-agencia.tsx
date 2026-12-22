@@ -12,7 +12,6 @@ export type AgencyData = {
   agencyName: string;
   tradeName: string;
   cnpj: string;
-  responsibleBroker: string;
   creci: string;
   phone: string;
   whatsapp: string;
@@ -38,7 +37,6 @@ export function FormAgencia({ initial }: { initial: AgencyData }) {
               agencyName: form.agencyName,
               tradeName: form.tradeName || null,
               cnpj: form.cnpj || null,
-              responsibleBroker: form.responsibleBroker || null,
               creci: form.creci || null,
               phone: form.phone || null,
               whatsapp: form.whatsapp || null,
@@ -82,22 +80,14 @@ export function FormAgencia({ initial }: { initial: AgencyData }) {
           onChange={(e) => set("cnpj", maskCnpj(e.target.value))}
         />
       </Field>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <Field label="Corretor responsável" htmlFor="responsibleBroker">
-          <Input
-            id="responsibleBroker"
-            value={form.responsibleBroker}
-            onChange={(e) => set("responsibleBroker", e.target.value)}
-          />
-        </Field>
-        <Field label="CRECI do corretor responsável" htmlFor="creci">
-          <Input
-            id="creci"
-            value={form.creci}
-            onChange={(e) => set("creci", e.target.value)}
-          />
-        </Field>
-      </div>
+      <Field label="CRECI da imobiliária (pessoa jurídica)" htmlFor="creci">
+        <Input
+          id="creci"
+          placeholder="00000-J"
+          value={form.creci}
+          onChange={(e) => set("creci", e.target.value)}
+        />
+      </Field>
       <p className="text-base text-stone-500">
         Esses dados aparecem no rodapé do site e dos links exclusivos.
       </p>

@@ -11,35 +11,24 @@ const LINKS = [
 export type DadosEmpresa = {
   tradeName?: string | null;
   cnpj?: string | null;
-  responsibleBroker?: string | null;
   creci?: string | null;
 };
 
 /**
- * Dados oficiais da empresa (nome de fantasia, CNPJ e CRECI do corretor
- * responsável), vindos de Configurações → Imobiliária. Usado no rodapé do
- * site e no do link exclusivo.
+ * Dados oficiais da empresa (nome de fantasia, CNPJ e CRECI da imobiliária
+ * — o da pessoa jurídica, final "-J"), vindos de Configurações →
+ * Imobiliária. Usado no rodapé do site e no do link exclusivo. Sem nome de
+ * corretor (pedido da dona, dez/2026).
  */
-export function DadosLegais({
-  tradeName,
-  cnpj,
-  responsibleBroker,
-  creci,
-}: DadosEmpresa) {
+export function DadosLegais({ tradeName, cnpj, creci }: DadosEmpresa) {
   const empresa = [tradeName, cnpj && `CNPJ ${cnpj}`]
     .filter(Boolean)
     .join(" · ");
-  const responsavel = [
-    responsibleBroker && `Corretor responsável: ${responsibleBroker}`,
-    creci && `CRECI ${creci}`,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-  if (!empresa && !responsavel) return null;
+  if (!empresa && !creci) return null;
   return (
     <div className="space-y-1 text-base text-brand-100">
       {empresa && <p>{empresa}</p>}
-      {responsavel && <p>{responsavel}</p>}
+      {creci && <p>CRECI {creci}</p>}
     </div>
   );
 }

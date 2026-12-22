@@ -13,8 +13,7 @@ model Settings {
   agencyName        String   @default("FC Imóveis")
   tradeName         String? // nome de fantasia do CNPJ (rodapé)
   cnpj              String?
-  responsibleBroker String? // corretor responsável (dono do CRECI abaixo)
-  creci             String?
+  creci             String? // CRECI da imobiliária (pessoa jurídica, "-J")
   phone             String?
   whatsapp          String?
   email             String?

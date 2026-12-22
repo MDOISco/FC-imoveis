@@ -31,7 +31,6 @@ export default async function PublicoLayout({
         agencyName={settings.agencyName}
         tradeName={settings.tradeName}
         cnpj={settings.cnpj}
-        responsibleBroker={settings.responsibleBroker}
         creci={settings.creci}
         phone={settings.phone}
         whatsapp={settings.whatsapp}

@@ -63,7 +63,6 @@ export default async function ConfiguracoesPage({
               agencyName: settings.agencyName,
               tradeName: settings.tradeName ?? "",
               cnpj: settings.cnpj ?? "",
-              responsibleBroker: settings.responsibleBroker ?? "",
               creci: settings.creci ?? "",
               phone: settings.phone ?? "",
               whatsapp: settings.whatsapp ?? "",
