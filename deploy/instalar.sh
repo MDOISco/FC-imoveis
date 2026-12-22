@@ -59,10 +59,12 @@ if command -v iptables >/dev/null; then
   command -v netfilter-persistent >/dev/null && netfilter-persistent save || true
 fi
 
-echo "==> [3/8] Node.js 20"
-if ! command -v node >/dev/null || [[ "$(node -v | cut -c2-3)" -lt 20 ]]; then
-  curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
-  apt-get install -y nodejs
+# Mesma versão do deploy/atualizar.sh (NODE_ALVO): LTS com suporte até abr/2028.
+NODE_ALVO=24
+echo "==> [3/8] Node.js $NODE_ALVO"
+if ! command -v node >/dev/null || [[ "$(node -v | sed 's/^v//; s/\..*//')" -lt "$NODE_ALVO" ]]; then
+  curl -fsSL "https://deb.nodesource.com/setup_${NODE_ALVO}.x" | bash -
+  NEEDRESTART_SUSPEND=1 apt-get install -y nodejs
 fi
 
 echo "==> [4/8] Caddy (HTTPS automático)"

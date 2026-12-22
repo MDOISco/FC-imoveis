@@ -134,6 +134,13 @@ passo curto. Decisões técnicas: explicar em 1 frase e seguir.
   atalho se regrava ao rodar. Num servidor com o atalho antigo ou já
   quebrado: `sudo git -C /opt/fc-imoveis pull --ff-only origin <branch>` e
   depois `sudo bash /opt/fc-imoveis/deploy/atualizar.sh` uma vez.
+- **Node 24** (LTS, suporte até abr/2028) desde dez/2026: o Node 20 do
+  instalador original parou de receber correções em abr/2026.
+  `deploy/atualizar.sh` troca sozinho (NodeSource) quando o do servidor é
+  mais antigo — `NODE_ALVO`, igual em `deploy/instalar.sh`. Os avisos
+  "high" que sobram no `npm audit` são da ferramenta de linha de comando do
+  Prisma (só somem no Prisma 7, que não usamos); os do Next.js saem com a
+  última 15.5.x.
 - Instalador completo e idempotente: `deploy/instalar.sh` (guia em
   `deploy/LEIA-ME.md`). `deploy/fc.sh` = atalho zero-decisões.
 - O repositório é **PÚBLICO**: nunca commitar senhas, chaves ou dados reais.
